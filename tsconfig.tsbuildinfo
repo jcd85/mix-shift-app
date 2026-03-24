@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/MethodSelector.tsx","./src/components/ResultsTable.tsx","./src/components/UnifiedDataEntry.tsx","./src/components/index.ts","./src/utils/decomposition.test.ts","./src/utils/decomposition.ts"],"version":"5.9.3"}
