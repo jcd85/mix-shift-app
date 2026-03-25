@@ -1,6 +1,24 @@
 import { useState, useRef, useEffect } from 'react';
 import { SegmentData } from '../utils/decomposition';
 
+// Format a number with commas for display
+function formatWithCommas(value: number | string): string {
+  if (value === '' || value === 0) return '';
+  const num = typeof value === 'string' ? parseFloat(value) : value;
+  if (isNaN(num)) return '';
+  // For decimals, preserve precision; for integers, just add commas
+  const parts = num.toString().split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return parts.join('.');
+}
+
+// Parse a formatted string back to a number
+function parseFormattedNumber(value: string): number {
+  const cleaned = value.replace(/,/g, '');
+  const num = parseFloat(cleaned);
+  return isNaN(num) ? 0 : num;
+}
+
 interface SegmentRow {
   id: string;
   name: string;
@@ -74,10 +92,10 @@ export function UnifiedDataEntry({
     if (field === 'name' || field === 'id') {
       newSegments[index] = { ...newSegments[index], [field]: value };
     } else {
-      const numValue = parseFloat(value);
+      const numValue = parseFormattedNumber(value);
       newSegments[index] = {
         ...newSegments[index],
-        [field]: isNaN(numValue) ? 0 : numValue,
+        [field]: numValue,
       };
     }
     onSegmentsChange(newSegments);
@@ -369,26 +387,24 @@ export function UnifiedDataEntry({
                   </td>
                   <td className="py-2 px-2 bg-blue-50/30">
                     <input
-                      type="number"
-                      value={segment.volumeA || ''}
+                      type="text"
+                      value={formatWithCommas(segment.volumeA)}
                       onChange={(e) =>
                         handleChange(index, 'volumeA', e.target.value)
                       }
                       className="w-full px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-1 focus:ring-blue-500"
                       placeholder="0"
-                      min="0"
                     />
                   </td>
                   <td className="py-2 px-2 bg-blue-50/30">
                     <input
-                      type="number"
-                      value={segment.rateA || ''}
+                      type="text"
+                      value={formatWithCommas(segment.rateA)}
                       onChange={(e) =>
                         handleMetricChange(index, 'rateA', e.target.value)
                       }
                       className="w-full px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-1 focus:ring-blue-500"
                       placeholder="0"
-                      step="any"
                     />
                   </td>
                   <td className="py-2 px-2 text-right text-gray-500 bg-blue-50/30">
@@ -396,26 +412,24 @@ export function UnifiedDataEntry({
                   </td>
                   <td className="py-2 px-2 bg-green-50/30">
                     <input
-                      type="number"
-                      value={segment.volumeB || ''}
+                      type="text"
+                      value={formatWithCommas(segment.volumeB)}
                       onChange={(e) =>
                         handleChange(index, 'volumeB', e.target.value)
                       }
                       className="w-full px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-1 focus:ring-blue-500"
                       placeholder="0"
-                      min="0"
                     />
                   </td>
                   <td className="py-2 px-2 bg-green-50/30">
                     <input
-                      type="number"
-                      value={segment.rateB || ''}
+                      type="text"
+                      value={formatWithCommas(segment.rateB)}
                       onChange={(e) =>
                         handleMetricChange(index, 'rateB', e.target.value)
                       }
                       className="w-full px-2 py-1 border border-gray-300 rounded text-right focus:outline-none focus:ring-1 focus:ring-blue-500"
                       placeholder="0"
-                      step="any"
                     />
                   </td>
                   <td className="py-2 px-2 text-right text-gray-500 bg-green-50/30">
