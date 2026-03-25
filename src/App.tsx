@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { DecompositionMethod, DisplayMode, decompose, formatMetric, formatChange } from './utils/decomposition';
 import {
   UnifiedDataEntry,
@@ -82,6 +83,8 @@ function App() {
   };
 
   return (
+    <>
+    <Analytics />
     <div className="min-h-screen bg-gray-100 py-8">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
@@ -219,6 +222,7 @@ function App() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 
