@@ -322,7 +322,7 @@ export function UnifiedDataEntry({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm min-w-[640px]">
           <thead>
             <tr className="border-b-2 border-gray-200">
               <th
@@ -528,8 +528,10 @@ export function UnifiedDataEntry({
               onPaste={handlePaste}
               className="border-2 border-gray-300 rounded-lg overflow-hidden focus:border-blue-500 focus:outline-none"
             >
-              {/* Header row */}
-              <div className="grid grid-cols-[1fr_1fr_0.8fr_1fr_0.8fr] bg-gray-100 border-b-2 border-gray-300">
+              {/* Scrollable area with sticky header */}
+              <div className="max-h-80 overflow-y-auto">
+              {/* Header row — sticky so it stays visible while scrolling */}
+              <div className="grid grid-cols-[1fr_1fr_0.8fr_1fr_0.8fr] bg-gray-100 border-b-2 border-gray-300 sticky top-0 z-10">
                 <div className="px-3 py-2 font-semibold text-sm text-gray-700 border-r border-gray-300">
                   Segment
                 </div>
@@ -548,7 +550,6 @@ export function UnifiedDataEntry({
               </div>
 
               {/* Data rows */}
-              <div className="max-h-80 overflow-y-auto">
                 {pasteRows.map((row, index) => (
                   <div
                     key={index}
