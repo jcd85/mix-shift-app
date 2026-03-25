@@ -28,7 +28,7 @@ export function ResultsTable({ result, displayMode }: ResultsTableProps) {
 
       {/* Segment Detail Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm min-w-[850px]">
           <thead>
             <tr className="border-b-2 border-gray-200">
               <th className="text-left py-2 px-2 font-medium text-gray-600">

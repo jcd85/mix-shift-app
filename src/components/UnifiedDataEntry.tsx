@@ -322,7 +322,7 @@ export function UnifiedDataEntry({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm min-w-[640px]">
+        <table className="w-full text-sm min-w-[750px]">
           <thead>
             <tr className="border-b-2 border-gray-200">
               <th
@@ -521,109 +521,109 @@ export function UnifiedDataEntry({
               Select the cells below and paste (Ctrl+V) your data from Excel or Google Sheets.
             </p>
 
-            {/* Spreadsheet-like grid */}
+            {/* Spreadsheet-like table — thead/tbody share column widths natively */}
             <div
               ref={pasteAreaRef}
               tabIndex={0}
               onPaste={handlePaste}
               className="border-2 border-gray-300 rounded-lg overflow-hidden focus:border-blue-500 focus:outline-none"
             >
-              {/* Scrollable area with sticky header */}
               <div className="max-h-80 overflow-y-auto">
-              {/* Header row — sticky so it stays visible while scrolling */}
-              <div className="grid grid-cols-[1fr_1fr_0.8fr_1fr_0.8fr] bg-gray-100 border-b-2 border-gray-300 sticky top-0 z-10">
-                <div className="px-3 py-2 font-semibold text-sm text-gray-700 border-r border-gray-300">
-                  Segment
-                </div>
-                <div className="px-3 py-2 font-semibold text-sm text-gray-700 border-r border-gray-300 text-right bg-blue-50">
-                  Volume A
-                </div>
-                <div className="px-3 py-2 font-semibold text-sm text-gray-700 border-r border-gray-300 text-right bg-blue-50">
-                  Metric A
-                </div>
-                <div className="px-3 py-2 font-semibold text-sm text-gray-700 border-r border-gray-300 text-right bg-green-50">
-                  Volume B
-                </div>
-                <div className="px-3 py-2 font-semibold text-sm text-gray-700 text-right bg-green-50">
-                  Metric B
-                </div>
-              </div>
-
-              {/* Data rows */}
-                {pasteRows.map((row, index) => (
-                  <div
-                    key={index}
-                    className={`grid grid-cols-[1fr_1fr_0.8fr_1fr_0.8fr] ${
-                      index % 2 === 0 ? 'bg-white' : 'bg-gray-50'
-                    } ${row.segment ? 'bg-opacity-100' : ''}`}
-                  >
-                    <div className="border-r border-b border-gray-200">
-                      <input
-                        type="text"
-                        value={row.segment}
-                        onChange={(e) =>
-                          handlePasteRowChange(index, 'segment', e.target.value)
-                        }
-                        onFocus={() => setFocusedCell({ row: index, field: 'segment' })}
-                        onPaste={handlePaste}
-                        className="w-full px-3 py-2 text-sm bg-transparent focus:outline-none focus:bg-blue-50"
-                        placeholder={index === 0 ? 'e.g. Premium' : ''}
-                      />
-                    </div>
-                    <div className="border-r border-b border-gray-200 bg-blue-50/30">
-                      <input
-                        type="text"
-                        value={row.volumeA}
-                        onChange={(e) =>
-                          handlePasteRowChange(index, 'volumeA', e.target.value)
-                        }
-                        onFocus={() => setFocusedCell({ row: index, field: 'volumeA' })}
-                        onPaste={handlePaste}
-                        className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-blue-100"
-                        placeholder={index === 0 ? '1000000' : ''}
-                      />
-                    </div>
-                    <div className="border-r border-b border-gray-200 bg-blue-50/30">
-                      <input
-                        type="text"
-                        value={row.rateA}
-                        onChange={(e) =>
-                          handlePasteRowChange(index, 'rateA', e.target.value)
-                        }
-                        onFocus={() => setFocusedCell({ row: index, field: 'rateA' })}
-                        onPaste={handlePaste}
-                        className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-blue-100"
-                        placeholder={index === 0 ? '25' : ''}
-                      />
-                    </div>
-                    <div className="border-r border-b border-gray-200 bg-green-50/30">
-                      <input
-                        type="text"
-                        value={row.volumeB}
-                        onChange={(e) =>
-                          handlePasteRowChange(index, 'volumeB', e.target.value)
-                        }
-                        onFocus={() => setFocusedCell({ row: index, field: 'volumeB' })}
-                        onPaste={handlePaste}
-                        className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-green-100"
-                        placeholder={index === 0 ? '1200000' : ''}
-                      />
-                    </div>
-                    <div className="border-b border-gray-200 bg-green-50/30">
-                      <input
-                        type="text"
-                        value={row.rateB}
-                        onChange={(e) =>
-                          handlePasteRowChange(index, 'rateB', e.target.value)
-                        }
-                        onFocus={() => setFocusedCell({ row: index, field: 'rateB' })}
-                        onPaste={handlePaste}
-                        className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-green-100"
-                        placeholder={index === 0 ? '28' : ''}
-                      />
-                    </div>
-                  </div>
-                ))}
+                <table className="w-full text-sm border-collapse">
+                  <thead className="sticky top-0 z-10">
+                    <tr className="bg-gray-100 border-b-2 border-gray-300">
+                      <th className="px-3 py-2 font-semibold text-left text-gray-700 border-r border-gray-300">
+                        Segment
+                      </th>
+                      <th className="px-3 py-2 font-semibold text-right text-gray-700 border-r border-gray-300 bg-blue-50">
+                        Volume A
+                      </th>
+                      <th className="px-3 py-2 font-semibold text-right text-gray-700 border-r border-gray-300 bg-blue-50">
+                        Metric A
+                      </th>
+                      <th className="px-3 py-2 font-semibold text-right text-gray-700 border-r border-gray-300 bg-green-50">
+                        Volume B
+                      </th>
+                      <th className="px-3 py-2 font-semibold text-right text-gray-700 bg-green-50">
+                        Metric B
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pasteRows.map((row, index) => (
+                      <tr
+                        key={index}
+                        className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+                      >
+                        <td className="border-r border-b border-gray-200 p-0">
+                          <input
+                            type="text"
+                            value={row.segment}
+                            onChange={(e) =>
+                              handlePasteRowChange(index, 'segment', e.target.value)
+                            }
+                            onFocus={() => setFocusedCell({ row: index, field: 'segment' })}
+                            onPaste={handlePaste}
+                            className="w-full px-3 py-2 text-sm bg-transparent focus:outline-none focus:bg-blue-50"
+                            placeholder={index === 0 ? 'e.g. Premium' : ''}
+                          />
+                        </td>
+                        <td className="border-r border-b border-gray-200 p-0 bg-blue-50/30">
+                          <input
+                            type="text"
+                            value={row.volumeA}
+                            onChange={(e) =>
+                              handlePasteRowChange(index, 'volumeA', e.target.value)
+                            }
+                            onFocus={() => setFocusedCell({ row: index, field: 'volumeA' })}
+                            onPaste={handlePaste}
+                            className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-blue-100"
+                            placeholder={index === 0 ? '1000000' : ''}
+                          />
+                        </td>
+                        <td className="border-r border-b border-gray-200 p-0 bg-blue-50/30">
+                          <input
+                            type="text"
+                            value={row.rateA}
+                            onChange={(e) =>
+                              handlePasteRowChange(index, 'rateA', e.target.value)
+                            }
+                            onFocus={() => setFocusedCell({ row: index, field: 'rateA' })}
+                            onPaste={handlePaste}
+                            className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-blue-100"
+                            placeholder={index === 0 ? '25' : ''}
+                          />
+                        </td>
+                        <td className="border-r border-b border-gray-200 p-0 bg-green-50/30">
+                          <input
+                            type="text"
+                            value={row.volumeB}
+                            onChange={(e) =>
+                              handlePasteRowChange(index, 'volumeB', e.target.value)
+                            }
+                            onFocus={() => setFocusedCell({ row: index, field: 'volumeB' })}
+                            onPaste={handlePaste}
+                            className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-green-100"
+                            placeholder={index === 0 ? '1200000' : ''}
+                          />
+                        </td>
+                        <td className="border-b border-gray-200 p-0 bg-green-50/30">
+                          <input
+                            type="text"
+                            value={row.rateB}
+                            onChange={(e) =>
+                              handlePasteRowChange(index, 'rateB', e.target.value)
+                            }
+                            onFocus={() => setFocusedCell({ row: index, field: 'rateB' })}
+                            onPaste={handlePaste}
+                            className="w-full px-3 py-2 text-sm text-right bg-transparent focus:outline-none focus:bg-green-100"
+                            placeholder={index === 0 ? '28' : ''}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
 
